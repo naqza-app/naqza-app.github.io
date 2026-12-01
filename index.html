@@ -209,7 +209,7 @@ h3{font-size:14px;font-weight:700}
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-var VER="v2026-12-01.1";var API="https://script.google.com/macros/s/AKfycbwpUm5LfFyohMRfYw7gGiWC1KeOMo92HaGeJ4F5K-vSXcQLrEoG_YdwPZzt-AZVxwpXyA/exec";
+var VER="v2026-12-01.2";var API="https://script.google.com/macros/s/AKfycbwpUm5LfFyohMRfYw7gGiWC1KeOMo92HaGeJ4F5K-vSXcQLrEoG_YdwPZzt-AZVxwpXyA/exec";
 function getKey(){try{return localStorage.getItem("nq_k")||""}catch(e){return ""}}
 /* strip invisible junk (spaces, newlines, RTL/LTR marks, NBSP, BOM) that sneaks in on a copy/paste */
 function normKey(v){return String(v==null?"":v).replace(/[\s\u00a0\u200b-\u200f\u202a-\u202e\ufeff]/g,"")}
@@ -228,7 +228,7 @@ function askKey(msg){if(document.getElementById("kOv"))return;var o=document.cre
     if(!v){er.textContent="اكتب المفتاح الأول";return}
     bt.disabled=true;bt.textContent="بنتأكد...";er.textContent="";
     fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"list",k:v})}).then(function(r){return r.json()}).then(function(j){
-      if(j&&j.ok){try{localStorage.setItem("nq_k",v)}catch(e){}o.remove();loadLive()}
+      if(j&&j.ok){try{localStorage.setItem("nq_k",v)}catch(e){}o.remove();var db=document.getElementById("demoB");if(db)db.remove();loadLive()}
       else{er.textContent="المفتاح مرفوض. راجع إنك نسخته كامل من غير مسافات أو حروف زيادة.";bt.disabled=false;bt.textContent="دخول"}
     }).catch(function(){er.textContent="مشكلة اتصال. جرب تاني بعد شوية.";bt.disabled=false;bt.textContent="دخول"});
   }}
@@ -422,8 +422,12 @@ setInterval(tick,10000);tick();
 renderRides();renderReqs();renderCaps();renderEarn();renderReps();
 /* live data from the free Google Sheet backend */
 var demoReqs=reqs.slice(),demoCaps=caps.slice();
+function demoBadge(){if(document.getElementById("demoB"))return;var b=document.createElement("button");b.id="demoB";
+  b.style.cssText="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;background:#FFC60A;color:#0B0B0C;border:0;border-radius:20px;padding:6px 14px;font-size:11.5px;font-weight:700;max-width:92vw";
+  b.textContent="بيانات تجريبية بس · دوس لربط البيانات الحقيقية (بمفتاح)";
+  b.onclick=function(){askKey()};document.body.appendChild(b)}
 function loadLive(){
-  if(!getKey()){askKey();return}
+  if(!getKey()){demoBadge();return}
   post({a:"list"}).then(function(j){
     if(!j||!j.ok)return;
     var lr=j.rides.map(function(x){var t=new Date(x.time),m=Math.max(0,Math.round((Date.now()-t)/60000));
