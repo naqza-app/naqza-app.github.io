@@ -270,6 +270,7 @@ html,body{background:#14100C;color:var(--ink)}
 .top h1,.top .big,.top .small{color:#2A1200!important}
 .top .row div[style*="color:#C9D3F0"],.top div[style*="color:#B9C4DE"],.top .small[style*="color:#B9C4DE"]{color:#4A2A0A!important}
 .welcome{background:#14100C}
+.wl2{color:#F5EDE3}
 .mut,.small.mut{color:var(--mut)!important}
 .tabs{background:rgba(33,26,19,.97)!important;box-shadow:0 14px 26px -10px rgba(0,0,0,.8),0 0 0 1px #3A2E22,inset 0 -3px 0 #17110B!important}
 .tab{color:#B3A698}.tab.on{color:#FFB347}
