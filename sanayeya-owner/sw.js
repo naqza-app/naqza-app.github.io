@@ -1,5 +1,5 @@
-const CACHE='sanayey-v20';
-const ASSETS=['./','./index.html','./assets-1.js?v=20','./assets-2.js?v=20','./assets-3.js?v=20','./assets-4.js?v=20','./assets-5.js?v=20','./assets-6.js?v=20','./assets-7.js?v=20','./assets-8.js?v=20','./icons3d.js?v=20','./app.js?v=20','./leaflet.js?v=20','./leaflet.css?v=20','./marker-icon.png','./marker-icon-2x.png','./marker-shadow.png','./style.css?v=20','./icon-192.png','./icon-512.png'];
+const CACHE='sanayey-v21';
+const ASSETS=['./','./index.html','./assets-1.js?v=21','./assets-2.js?v=21','./assets-3.js?v=21','./assets-4.js?v=21','./assets-5.js?v=21','./assets-6.js?v=21','./assets-7.js?v=21','./assets-8.js?v=21','./icons3d.js?v=21','./app.js?v=21','./leaflet.js?v=21','./leaflet.css?v=21','./marker-icon.png','./marker-icon-2x.png','./marker-shadow.png','./style.css?v=21','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
