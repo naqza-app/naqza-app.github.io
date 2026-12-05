@@ -1,5 +1,5 @@
-const CACHE='sanayey-owner-v6';
-const ASSETS=['./','./index.html','./assets-1.js?v=6','./assets-2.js?v=6','./assets-3.js?v=6','./assets-4.js?v=6','./assets-5.js?v=6','./assets-6.js?v=6','./assets-7.js?v=6','./app.js?v=6','./style.css?v=6','./icon-192.png','./icon-512.png'];
+const CACHE='sanayey-owner-v7';
+const ASSETS=['./','./index.html','./assets-1.js?v=7','./assets-2.js?v=7','./assets-3.js?v=7','./assets-4.js?v=7','./assets-5.js?v=7','./assets-6.js?v=7','./assets-7.js?v=7','./app.js?v=7','./style.css?v=7','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
