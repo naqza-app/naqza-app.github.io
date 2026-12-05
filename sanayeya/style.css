@@ -247,7 +247,7 @@ h1 .em{width:14px;height:14px}
 .toast{bottom:128px}
 
 /* v11: category icons, glass tile with depth */
-.ci{width:62%;height:62%;display:block;position:relative;z-index:1}
+.ci{width:74%;height:74%;display:block;position:relative;z-index:1}
 .tile .ic,.cat,.pci{position:relative;overflow:hidden}
 .tile .ic,.cat{background:linear-gradient(160deg,#FFFFFF,#FFE6C4)!important;box-shadow:0 8px 14px -8px rgba(160,70,0,.45),0 2px 0 #F0CFA0,inset 0 1.5px 0 #fff!important}
 .tile .ic:before,.cat:before{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));border-radius:inherit;pointer-events:none}
@@ -256,6 +256,8 @@ h1 .em{width:14px;height:14px}
 .chip.on .ci *{stroke:#2A1200!important}
 .chip.on .ci [fill]{fill:#2A1200!important}
 .chip.on .ci [fill=none]{fill:none!important}
+.tile .ic{width:48px;height:48px;border-radius:16px;margin-bottom:7px}
+.cat{width:40px;height:40px;border-radius:14px}
 
 /* dark mode: follows the phone (prefers-color-scheme), light theme untouched */
 @media (prefers-color-scheme: dark){
