@@ -316,6 +316,10 @@ hr{border-color:#33291D}
 
 /* ===== v14 home ===== */
 /* ===== v14 home, matched to the reference screen ===== */
+/* request-card category icon must stay inside its own box */
+.cat{overflow:hidden!important}
+.cat .i3d{width:100%;height:100%;object-fit:contain;display:block}
+
 :root{--ora1:#FF9A12;--ora2:#F57C00;--navybtn:#222B54;--cream:#FEF1E8}
 
 /* header */
