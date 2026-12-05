@@ -1,0 +1,13 @@
+{
+  "name": "sanayeya-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "sanayeya customer app wrapper (Capacitor)",
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0"
+  }
+}

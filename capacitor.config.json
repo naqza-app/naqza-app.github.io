@@ -1,0 +1,8 @@
+{
+  "appId": "app.sanayeya.maint",
+  "appName": "صنايعي",
+  "webDir": "sanayeya",
+  "android": {
+    "allowMixedContent": false
+  }
+}
